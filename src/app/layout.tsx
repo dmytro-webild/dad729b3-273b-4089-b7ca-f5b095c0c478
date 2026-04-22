@@ -7,6 +7,7 @@ import { ServiceWrapper } from "@/components/ServiceWrapper";
 import Tag from "@/tag/Tag";
 import { getVisualEditScript } from "@/utils/visual-edit-script";
 import { Mulish } from "next/font/google";
+import { Open_Sans } from "next/font/google";
 
 
 
@@ -15,8 +16,13 @@ export const metadata: Metadata = {
   description: '湘南台駅徒歩3分の居酒屋つる平。絶品鶏皮焼き鳥と厳選日本酒をお楽しみください。気さくなスタッフが皆さまをお待ちしております。',
 };
 
-const mulish = Mulish({
-  variable: "--font-mulish",
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+const openSans = Open_Sans({
+  variable: "--font-open-sans",
   subsets: ["latin"],
 });
 
@@ -28,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <ServiceWrapper>
-        <body className={`${mulish.variable} antialiased`}>
+        <body className={`${inter.variable} ${openSans.variable} antialiased`}>
           <Tag />
           {children}
           <script
